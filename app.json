@@ -1,0 +1,105 @@
+{
+  "expo": {
+    "name": "Jewelry Design App",
+    "slug": "jewelry-design-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.jewelrydesignapp.main",
+      "infoPlist": {
+        "NSCameraUsageDescription": "This app needs access to camera to capture jewelry designs and AR previews.",
+        "NSPhotoLibraryUsageDescription": "This app needs access to photo library to save and load jewelry images.",
+        "NSMicrophoneUsageDescription": "This app needs access to microphone for AR experiences."
+      },
+      "associatedDomains": [
+        "applinks:jewelrydesignapp.com"
+      ]
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "package": "com.jewelrydesignapp.main",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.WAKE_LOCK"
+      ],
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "jewelrydesignapp.com"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#ffffff",
+          "sounds": [
+            "./assets/notification-sound.wav"
+          ]
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow access to camera for jewelry design capture and AR previews."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "The app accesses your photos to let you share jewelry designs."
+        }
+      ],
+      [
+        "expo-document-picker",
+        {}
+      ],
+      [
+        "@stripe/stripe-react-native",
+        {
+          "merchantIdentifier": "merchant.com.jewelrydesignapp.main",
+          "enableGooglePay": true
+        }
+      ]
+    ],
+    "scheme": "jewelrydesignapp",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
